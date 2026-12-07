@@ -40,16 +40,41 @@ Borrow out = A'Bin + A'B + BBin
 
 **Procedure**
 
-Write the detailed procedure here
+Connect the ICs and required logic gates according to the full adder circuit diagram
+
+Apply three inputs: A, B, and Carry-in (Cin).
+
+Connect the inputs to the appropriate logic gates.
+
+Obtain the Sum and Carry-out (Cout) outputs.
+
+Apply all possible input combinations (000 to 111).
+
+Observe and record the outputs in the truth table.
+
+Verify the outputs using the Boolean expressions
 
 **Program:**
-
-/* Program to design a half subtractor and full subtractor circuit and verify its truth table in quartus using Verilog programming. Developed by: RegisterNumber:
-*/
+```
+module exp4(a,b,cin,sum,carry,BO,DIFF);
+input a,b,cin;
+output sum,carry,BO,DIFF;
+assign sum   = a ^ b ^ cin;
+assign carry = (a & b) | (b & cin) | (a & cin);
+assign DIFF = a ^ b ^ cin;
+assign BO   = (~a & b) | (~a & cin) | (b & cin);
+endmodule
+```
 
 **RTL Schematic**
 
+<img width="1651" height="943" alt="image" src="https://github.com/user-attachments/assets/8c9ac4db-6eb1-4670-81a8-fa95d214a174" />
+
+
 **Output Timing Waveform**
+
+<img width="1701" height="873" alt="image" src="https://github.com/user-attachments/assets/565587a8-69b4-4d49-8bf0-2f9a6e559e9d" />
+
 
 **Result:**
 
